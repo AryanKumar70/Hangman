@@ -15,7 +15,7 @@ function TextInputFormContainer(){
         console.log("Form Submitted", value);
         if(value){
             //if we have something in value then we want to go in play page
-            navigate("/play"); // navigate kro in play page 5sec ke baad 
+            navigate(`/play`, {state: {wordSelected:value }}); // navigate kro in play page 5sec ke baad 
               
         }
 
