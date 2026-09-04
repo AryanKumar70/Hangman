@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {useEffect, useState } from "react";
 import TextInputForm from "./TextInputForm";
 import { Navigate, useNavigate } from "react-router-dom";
   
@@ -37,6 +37,22 @@ function TextInputFormContainer(){
         console.log(inputType); 
         
     }
+     
+    useEffect(() => {
+        console.log("Component first loaded");// not call on update
+    } , []); //passing empty dependency array
+
+    useEffect(() => {
+        console.log("Component first load and update");
+    }); // not passing depdency array
+
+    useEffect(() => {
+        console.log("Component first loaded and update value changed");// not call on update
+    } , [value]); // passing dependency array with some value
+
+    useEffect(() => {
+        console.log("Component first load and inputype value changed");// not call on update
+    } , [inputType]);
 
     return(
         <TextInputForm
@@ -45,7 +61,9 @@ function TextInputFormContainer(){
            handleTextInputChange={handleTextInputChange}
            handleShowHideClick={handleShowHideClick}
         
+            
         />
+           
 
     );
 
