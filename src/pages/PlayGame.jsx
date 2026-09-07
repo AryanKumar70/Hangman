@@ -1,8 +1,9 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Maskedtext from "../components/MaskedText/MaskedText";
 import LetterButtons from "../components/LetterButtons/LetterButtons";
 import HangMan from "../components/Hangman/Hangman";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { Wordcontext } from "../context/wordContext";
 function PlayGame(){
 
     //const [searchParams] = usesearchParams(); // searchparams[ek page se next page me word ko bhejna ke method]
@@ -10,7 +11,8 @@ function PlayGame(){
 
      //const{text,id} = useParams(); // pathparams
 
-     const {state} = useLocation(); // React Router state to transfer data from one page to another 
+    // const {state} = useLocation(); // React Router state to transfer data from one page to another 
+     const {wordList ,word} = useContext(Wordcontext);
 
      const [guessedLetters , setGuessedLetters] = useState([]);
      const [step , setStep] = useState(0);
@@ -29,13 +31,14 @@ function PlayGame(){
     return(
         <>
            <h1>Play Game  </h1>
+           {wordList.map(wordObject => <li key={wordObject.id}>{wordObject.wordValue}</li>)}
 
-           {state?.wordSelected &&(
+           {word &&(
             <>
-                <Maskedtext  text ={state.wordSelected} guessedLetters={guessedLetters} />
+                <Maskedtext  text ={word} guessedLetters={guessedLetters} />
                 <div>
 
-                    <LetterButtons text ={state?.wordSelected} guessedLetters={guessedLetters} onLetterClick={handleLetterClick} />
+                    <LetterButtons text ={word} guessedLetters={guessedLetters} onLetterClick={handleLetterClick} />
 
                 </div>
                 <div>
