@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom"
 import Button from "../components/Button/Button"
 import { useContext, useEffect } from "react"
-import { Wordcontext } from "../context/wordContext";
+import { Wordcontext } from "../context/WordContext";
+
 
 function Home(){
     
-    const [setWordList , setWord] = useContext(WordContext);
+
+    const [setWordList ,setWord] = useContext(WordContext); // coming from the users
+
     
     async function fetchWords(){
         const response = await fetch('http://localhost:3000/words');

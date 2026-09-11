@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom";
+import {Link ,useLocation} from "react-router-dom";
 import Maskedtext from "../components/MaskedText/MaskedText";
 import LetterButtons from "../components/LetterButtons/LetterButtons";
 import HangMan from "../components/Hangman/Hangman";
 import { useContext, useState } from "react";
-import { Wordcontext } from "../context/wordContext";
+import { Wordcontext } from "../context/WordContext";
 function PlayGame(){
 
     //const [searchParams] = usesearchParams(); // searchparams[ek page se next page me word ko bhejna ke method]
@@ -11,15 +11,16 @@ function PlayGame(){
 
      //const{text,id} = useParams(); // pathparams
 
-    // const {state} = useLocation(); // React Router state to transfer data from one page to another 
-     const {wordList ,word} = useContext(Wordcontext);
-
+      
+     const { wordList } = useContext(Wordcontext);
+     const {state} = useLocation(); // React Router state to transfer data from one page to another
+     const word = state?.wordSelected;
      const [guessedLetters , setGuessedLetters] = useState([]);
      const [step , setStep] = useState(0);
 
 
      function handleLetterClick(letter){
-        if(state?.wordSelected?.toUpperCase().includes(letter)){
+        if(word?.toUpperCase().includes(letter)){
             console.log('Correct');
         }else{
             console.log('Wrong');
